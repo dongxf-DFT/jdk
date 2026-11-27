@@ -5446,7 +5446,7 @@ const Type *TypeMetadataPtr::xmeet( const Type *t ) const {
     PTR ptr = meet_ptr(tptr);
     ciMetadata* md = (tptr == TopPTR) ? metadata() : tp->metadata();
     if (tptr == TopPTR || _ptr == TopPTR ||
-        metadata()->equals(tp->metadata())) {
+        metadata() == tp->metadata()) {
       return make(ptr, md, offset);
     }
     // metadata is different
